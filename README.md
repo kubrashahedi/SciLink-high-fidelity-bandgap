@@ -1,10 +1,17 @@
-## My contributions to this fork
+# High-fidelity band-gap prediction for MOFs, built on SciLink
 
-> This repository is a fork of **[SciLink](https://github.com/ziatdinovmax/SciLink)**,
-> created by Maxim Ziatdinov and the SciLink team. The platform, its agents and
-> everything below the horizontal line are their work. This section lists what I,
-> **Khadijatul Kubra** (MEM-C Seed AI Fellow, University of Washington / PNNL),
-> added on top of it.
+> [!NOTE]
+> **SciLink is not my work.** This repository is a fork of
+> **[SciLink](https://github.com/ziatdinovmax/SciLink)**, created by Maxim
+> Ziatdinov and the SciLink team. The platform, its agents and everything below
+> the horizontal line on this page are theirs. I, **Khadijatul Kubra** (MEM-C
+> Seed AI Fellow, University of Washington / PNNL), added the high-fidelity
+> band-gap prediction feature described in this section.
+
+**📊 [Results and figures → RESULTS.md](RESULTS.md)** ·
+**Original project → [ziatdinovmax/SciLink](https://github.com/ziatdinovmax/SciLink)**
+
+## My contributions to this fork
 
 **Scientific question.** Hybrid-functional (HSE06) band gaps of metal-organic
 frameworks (MOFs) are far more reliable than standard PBE gaps, which
@@ -54,10 +61,8 @@ average error is **0.21 eV**, against 0.45 eV for a linear PBE→HSE06 fit and
 1.54 eV for the PBE gap used as is. On Yb MOFs, with no Yb in training at all,
 it is **0.13 eV**. Details and figures are in **[RESULTS.md](RESULTS.md)**.
 
-<!-- Screenshot placeholder: save a screenshot of Simulations → High-Fidelity Prediction
-     as figures/app_high_fidelity_tab.png, then replace the line below with
-     ![High-Fidelity Prediction tab](figures/app_high_fidelity_tab.png) -->
-*Screenshot of the High-Fidelity Prediction tab: coming soon.*
+![The High-Fidelity Prediction tab in SciLink's Simulations page](figures/app_high_fidelity_tab.png)
+*The new Simulations → High-Fidelity Prediction tab.*
 
 *Some components related to ongoing collaborative research are not included in
 this public version and will be released after publication.*
@@ -66,6 +71,9 @@ The training data is the QMOF database: A. S. Rosen et al., *Matter* **4**,
 1578 (2021) and *npj Comput. Mater.* **8**, 112 (2022).
 
 ---
+
+*Everything below this line is the original SciLink README, written by the
+SciLink team.*
 
 <p align="center">
   <picture>

@@ -1,7 +1,8 @@
 # Results: predicting HSE06 band gaps of MOFs from PBE
 
-This page reports how well SciLink's high-fidelity band-gap predictor works on
-public data. Every number and figure comes from stored benchmark outputs in
+This page reports how well the high-fidelity band-gap predictor I added to
+SciLink works on public data. SciLink itself is by Maxim Ziatdinov and the
+SciLink team ([original repository](https://github.com/ziatdinovmax/SciLink)). Every number and figure comes from stored benchmark outputs in
 [`benchmarks/qmof_fidelity/results/`](benchmarks/qmof_fidelity/results/).
 The figures are drawn by [`figures/make_figures.py`](figures/make_figures.py),
 which reads those files and refits nothing.
