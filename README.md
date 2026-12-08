@@ -9,8 +9,7 @@
 > collaboration with the SciLink team and under their mentorship, and added the
 > high-fidelity band-gap prediction feature described in this section.
 
-**📊 [Results and figures → RESULTS.md](RESULTS.md)** ·
-**Original project → [ziatdinovmax/SciLink](https://github.com/ziatdinovmax/SciLink)**
+**📊 [Results and figures → RESULTS.md](RESULTS.md)**
 
 ## My contributions to this fork
 
