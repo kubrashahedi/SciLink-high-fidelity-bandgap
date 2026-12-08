@@ -84,10 +84,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
 # The heavier simulation pieces: deterministic VASP inputs (atomate2), grain
-# boundaries (aimsgb) and MD trajectory analysis (mdanalysis). ASE itself is
-# core, so building structures and writing DFT inputs needs no extra.
+# boundaries (aimsgb), MD trajectory analysis (mdanalysis) and the
+# high-fidelity band-gap predictor (scikit-learn). ASE itself is core, so
+# building structures and writing DFT inputs needs no extra.
 sim = [
+    "scikit-learn>=1.4",
     "aimsgb>=1.1.1",
     "atomate2>=0.0.21",
     "mdanalysis>=2.9.0",

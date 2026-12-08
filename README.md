@@ -1,3 +1,72 @@
+## My contributions to this fork
+
+> This repository is a fork of **[SciLink](https://github.com/ziatdinovmax/SciLink)**,
+> created by Maxim Ziatdinov and the SciLink team. The platform, its agents and
+> everything below the horizontal line are their work. This section lists what I,
+> **Khadijatul Kubra** (MEM-C Seed AI Fellow, University of Washington / PNNL),
+> added on top of it.
+
+**Scientific question.** Hybrid-functional (HSE06) band gaps of metal-organic
+frameworks (MOFs) are far more reliable than standard PBE gaps, which
+underestimate them by about 1.5 eV on average. HSE06 is also much more
+expensive to compute. Can an AI agent turn a cheap PBE band gap into a
+trustworthy HSE06 estimate, with an honest error bar, and say "I don't know"
+when it can't? That includes rare-earth MOFs, where public data is thin.
+
+**What I built**
+
+- **High-fidelity band-gap prediction workflow.** A new *Simulations →
+  High-Fidelity Prediction* tab, plus chat tools the Simulation agent can call.
+  It learns a PBE→HSE06 correction from the 10,810 paired MOFs in the public
+  QMOF database, then predicts with a 90% error bar. If a MOF is already in
+  QMOF, it returns the stored value instead.
+  [`fidelity_prediction.py`](scilink/agents/sim_agents/fidelity_prediction.py) ·
+  [`fidelity_tools.py`](scilink/agents/sim_agents/fidelity_tools.py) ·
+  [UI tab](scilink/ui/components/fidelity_prediction.py)
+- **Spin-aware error bars.** The model uses each MOF's magnetic moment and gives
+  magnetic (open-shell) MOFs their own, wider error bar. It refuses when it has
+  seen fewer than 30 similar magnetic MOFs with the same metal.
+- **Per-metal calibration.** Error bars are sized per metal, and the model reads
+  the metal atom's surroundings. For the worst-served common metal (Ni), the
+  share of true values inside the 90% error bar rose from 49% to 86%. Users can
+  also calibrate against 5–20 reference calculations of their own, and predict
+  many structures at once within the calibrated range.
+  [`fidelity_campaign.py`](scilink/agents/sim_agents/fidelity_campaign.py)
+- **Out-of-domain refusal.** No number is given when the target is too far from
+  anything in the training data, when validation is weak, or when the requested
+  method (e.g. +U or spin-orbit coupling) does not match the data.
+- **Blind-test mode.** Hides a known MOF and every MOF with the same formula
+  from training, predicts it, and only then reveals the stored HSE06 value. This
+  shows the tool predicts rather than looks things up.
+- **Agent skills.** A
+  [`high_fidelity_prediction`](scilink/skills/simulation_analysis/high_fidelity_prediction/)
+  skill bundle that the agent loads only when asked. It has modules for paired
+  public data, literature curation, reference-calculation planning, rare-earth
+  MOFs and magnetic materials.
+- **Tests.** 49 automated tests:
+  [`test_fidelity_prediction.py`](tests/test_fidelity_prediction.py),
+  [`test_fidelity_campaign.py`](tests/test_fidelity_campaign.py),
+  [`test_fidelity_chat_tools.py`](tests/test_fidelity_chat_tools.py),
+  [`test_high_fidelity_skill.py`](tests/test_high_fidelity_skill.py).
+
+**Results in one line.** On MOFs whose formula never appeared in training, the
+average error is **0.21 eV**, against 0.45 eV for a linear PBE→HSE06 fit and
+1.54 eV for the PBE gap used as is. On Yb MOFs, with no Yb in training at all,
+it is **0.13 eV**. Details and figures are in **[RESULTS.md](RESULTS.md)**.
+
+<!-- Screenshot placeholder: save a screenshot of Simulations → High-Fidelity Prediction
+     as figures/app_high_fidelity_tab.png, then replace the line below with
+     ![High-Fidelity Prediction tab](figures/app_high_fidelity_tab.png) -->
+*Screenshot of the High-Fidelity Prediction tab: coming soon.*
+
+*Some components related to ongoing collaborative research are not included in
+this public version and will be released after publication.*
+
+The training data is the QMOF database: A. S. Rosen et al., *Matter* **4**,
+1578 (2021) and *npj Comput. Mater.* **8**, 112 (2022).
+
+---
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ziatdinovmax/SciLink/main/misc/scilink_logo_dark_animated.svg">

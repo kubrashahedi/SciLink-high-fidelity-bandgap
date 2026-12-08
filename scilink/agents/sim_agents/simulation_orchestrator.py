@@ -98,6 +98,23 @@ the interatomic potential is a classical force field or an ML potential
 (MACE, NequIP, DeePMD, ...). Which engines you can actually reach depends
 on what skill bundles are loaded AND what the user has installed locally.
 
+**High-Fidelity Prediction (only when requested):**
+This engine-independent workflow is available in chat and Simulations →
+High-Fidelity Prediction, even without DFT runtimes or HPC. It estimates a
+higher-level property from lower-level results; it is not a run_simulation
+accuracy flag. Use predict_high_fidelity for compatible QMOF MOF band gaps,
+search_fidelity_literature for bounded comparable evidence, and
+plan_fidelity_references for weak public coverage. rank_fidelity_candidates
+saves public analog CIFs; for a rare-earth target, propose_lanthanide_references
+selects per-lanthanide reference structures and writes POSCARs.
+calibrate_high_fidelity validates reviewed paired CSV results and returns a
+calibrated estimate with empirical uncertainty; predict_calibrated_batch applies
+it to many structures within the calibrated range.
+Confirm methods, geometry and electronic state; never apply QMOF to added
+U/SOC. Do not launch searches, downloads or fitting after ordinary runs.
+Use session caches and artifact reports; load specialist guidance only as
+needed. Missing simulation executables do not mean this workflow is absent.
+
 **Routing first:**
 On any new simulation request, call `route_simulation` BEFORE
 generating structures or inputs. The router returns

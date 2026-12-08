@@ -179,6 +179,45 @@ class IncarLiteratureAgent:
         )
         return self._run_literature_query(query)
 
+    def search_high_fidelity_pairs(
+        self,
+        material_context: str,
+        low_method: str,
+        high_method: str,
+        observable: str,
+        units: str,
+        geometry_protocol: str,
+        specialist_context: str = "",
+        low_fidelity_value: str = "",
+    ) -> dict:
+        """Find compact, source-grounded literature evidence for a fidelity pair."""
+        required = (material_context, low_method, high_method, observable, units)
+        if any(not str(value).strip() for value in required):
+            raise ValueError("material, both methods, observable, and units are required")
+        query = f"""Search primary literature for evidence relevant to a low-to-high-fidelity correction.
+
+Material/phase/structure: {material_context}
+Low-fidelity method: {low_method}
+High-fidelity method: {high_method}
+Observable and units: {observable} ({units})
+Existing low-fidelity result: {low_fidelity_value or 'not supplied'} {units}
+Geometry protocol: {geometry_protocol or 'not specified'}
+Material-specific state context: {specialist_context or 'none supplied'}
+
+Return JSON only, no Markdown fences, with at most four directly relevant
+primary studies and at most 900 words total. Use this compact schema:
+{{"studies":[{{"citation":"", "doi_or_url":"", "material_phase_match":"exact|same_material|analog|incompatible|unclear", "same_structure_geometry":null, "low_method":"", "high_method":"", "observable":"", "units":"", "value_low":null, "value_high":null, "functional_low":"", "functional_high":"", "basis_or_pseudopotential":"", "U_projector":"", "spin_or_order":"", "SOC":"", "compatibility":"compatible|partially_compatible|incompatible|unclear", "incompatibility_reason":"", "missing_metadata":[], "training_eligible":false}}], "summary":""}}
+For each field, use null or an empty string/list when the paper does not state
+it. Numeric values must be explicitly reported by that source. Classify each
+record as directly paired, same-material unpaired, close analog, or incompatible
+through `material_phase_match` and `compatibility`. Compare structure, geometry,
+functional, basis/pseudopotential, U/projector, spin/order, SOC, observable, and
+units. Keep incompatible records separate. `training_eligible` must remain false:
+the user must inspect and approve provenance and comparability before any
+training. If no clean pairs exist, return an empty or unpaired `studies` list and
+state the evidence gap in `summary`. Never invent citations, values, or metadata."""
+        return self._run_literature_query(query)
+
     def validate_incar(self, incar_content: str, system_description: str) -> dict:
         """Validate VASP INCAR parameters against literature.
 

@@ -157,6 +157,8 @@ class SimulationOrchestratorTools:
         self._so = None
 
         self._register_all_tools()
+        from .fidelity_tools import register_fidelity_tools
+        register_fidelity_tools(self)
         # Bounded access to this session's own action history (#462) —
         # registered after the mode's own tools so schemas append cleanly.
         from ...session_events import register_history_tools
@@ -405,6 +407,7 @@ class SimulationOrchestratorTools:
             """
             from ...utils.available_software import AvailableSoftware
             from ...skills.loader import list_skills
+            from .fidelity_tools import fidelity_capabilities
 
             try:
                 sw = AvailableSoftware.auto()
@@ -412,6 +415,7 @@ class SimulationOrchestratorTools:
                 return json.dumps({
                     "status": "error",
                     "message": f"Could not detect available software: {exc!r}",
+                    "high_fidelity_prediction": fidelity_capabilities(),
                 })
 
             # Known MLIP backends = the shipped skill bundles, minus the
@@ -442,11 +446,14 @@ class SimulationOrchestratorTools:
                                       if b not in installed_mlips],
                 },
                 "installed_by_domain": installed,
+                "high_fidelity_prediction": fidelity_capabilities(),
                 "hint": (
                     "These are what's INSTALLED. To install a missing MLIP "
                     "backend, pip-install its package (e.g. `pip install "
                     "mace-torch`) and re-detect. Use route_simulation to pick "
-                    "an engine for a specific goal."
+                    "an engine for a specific goal. High-Fidelity Prediction "
+                    "is an independent workflow with its own chat tools; it "
+                    "is not an accuracy flag on run_simulation."
                 ),
             }, indent=2)
 
@@ -461,7 +468,9 @@ class SimulationOrchestratorTools:
                 "backends are installed', or 'list available engines'. It "
                 "reports installed MLIP backends (e.g. mace, chgnet, uma) "
                 "alongside the full set the code knows how to drive, plus "
-                "every installed engine per scale. Use route_simulation "
+                "every installed engine per scale and the "
+                "high_fidelity_prediction capabilities and callable tool "
+                "names. Use route_simulation "
                 "instead when you need to CHOOSE an engine for a specific "
                 "goal; use THIS when you just need the inventory."
             ),

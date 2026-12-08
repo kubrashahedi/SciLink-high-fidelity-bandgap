@@ -16,13 +16,13 @@ try:
 except ImportError:
     _paramiko = None  # type: ignore[assignment]
 
-from scilink.hpc.connection import HPCConnection, HPCProfile
-from scilink.hpc.scheduler import (
-    HPCJob,
-    JobStatus,
-    Scheduler,
-    detect_scheduler,
-)
+if _paramiko is not None:
+    from scilink.hpc.scheduler import (
+        HPCJob,
+        JobStatus,
+        Scheduler,
+        detect_scheduler,
+    )
 
 from scilink.ui.components.engines import get_engine, get_engines
 
@@ -114,23 +114,26 @@ echo "Array task $SLURM_ARRAY_TASK_ID of job $SLURM_ARRAY_JOB_ID"
 
 def render_simulations_tab() -> None:
     if _paramiko is None:
-        st.error(
-            "**Paramiko** is required for HPC connectivity.  "
-            "Install it with `pip install paramiko`."
+        st.info(
+            "HPC submission and remote browsing need Paramiko. The local "
+            "simulation and high-fidelity prediction sections remain available."
         )
-        return
-
-    conn: Optional[HPCConnection] = st.session_state.get("hpc_connection")
+        conn = None
+    else:
+        conn = st.session_state.get("hpc_connection")
     has_hpc = conn is not None and conn.is_connected
 
     if has_hpc:
         _render_connection_bar(conn)
-        gen, dash, submit, monitor, terminal, files = st.tabs(
+        gen, dash, submit, monitor, terminal, files, fidelity = st.tabs(
             ["🧪 Generate", "📊 Dashboard", "🚀 Submit Job",
-             "📡 Monitor", "💻 Terminal", "📁 Remote Files"],
+             "📡 Monitor", "💻 Terminal", "📁 Remote Files",
+             "🧠 High-Fidelity Prediction"],
         )
     else:
-        gen, dash = st.tabs(["🧪 Generate", "📊 Dashboard"])
+        gen, dash, fidelity = st.tabs(
+            ["🧪 Generate", "📊 Dashboard", "🧠 High-Fidelity Prediction"]
+        )
         submit = monitor = terminal = files = None
 
     with gen:
@@ -147,6 +150,12 @@ def render_simulations_tab() -> None:
                 "You can still **generate simulation inputs** in the "
                 "Generate tab and download them locally."
             )
+
+    with fidelity:
+        from scilink.ui.components.fidelity_prediction import (
+            render_fidelity_prediction_tab,
+        )
+        render_fidelity_prediction_tab()
 
     if submit is not None:
         with submit:
