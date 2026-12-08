@@ -6,8 +6,9 @@
 > Ziatdinov and the SciLink team. The platform, its agents and everything below
 > the horizontal line on this page are their work. As a MEM-C Seed AI Fellow
 > (University of Washington / PNNL), I, **Khadijatul Kubra**, worked in
-> collaboration with the SciLink team and under their mentorship, and added the
-> high-fidelity band-gap prediction feature described in this section.
+> collaboration with and under the mentorship of **Maxim Ziatdinov** and
+> **Sarah Allec**, and added the high-fidelity band-gap prediction feature
+> described in this section.
 
 **📊 [Results and figures → RESULTS.md](RESULTS.md)**
 
