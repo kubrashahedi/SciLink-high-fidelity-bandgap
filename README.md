@@ -1,12 +1,13 @@
 # High-fidelity band-gap prediction for MOFs, built on SciLink
 
 > [!NOTE]
->  This repository is a fork of
+> This repository is a fork of
 > **[SciLink](https://github.com/ziatdinovmax/SciLink)**, created by Maxim
 > Ziatdinov and the SciLink team. The platform, its agents and everything below
-> the horizontal line on this page are theirs. I, **Khadijatul Kubra** (MEM-C
-> Seed AI Fellow, University of Washington / PNNL), added the high-fidelity
-> band-gap prediction feature described in this section.
+> the horizontal line on this page are their work. As a MEM-C Seed AI Fellow
+> (University of Washington / PNNL), I, **Khadijatul Kubra**, worked in
+> collaboration with the SciLink team and under their mentorship, and added the
+> high-fidelity band-gap prediction feature described in this section.
 
 **📊 [Results and figures → RESULTS.md](RESULTS.md)** ·
 **Original project → [ziatdinovmax/SciLink](https://github.com/ziatdinovmax/SciLink)**
