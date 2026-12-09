@@ -18,8 +18,8 @@ one, and nothing runs until they ask.
 | **2** | **Search literature** | Finds up to four comparable published studies and lists their values with method and source. Every record stays unapproved until the user checks it, and literature text is never used for training. | Published values exist, but public paired data does not cover the target. |
 | **3** | **Plan reference calculations** | Plans 5–20 reference calculations for the user to run (it never launches them). It then calibrates on the user's results and predicts other structures within the calibrated range, refusing if the calibration doesn't beat a simple baseline. | The target is outside the public data, e.g. a rare-earth MOF at a different level of theory. |
 
-**Every result on this page tests path 1.** Paths 2 and 3 are covered by
-automated tests but have no benchmark numbers yet. Section 4 shows where path 1
+**Sections 1–4 test path 1.** Paths 2 and 3 have no benchmark numbers yet;
+section 5 lists what has been checked for them. Section 4 shows where path 1
 reaches its limit and path 3 takes over.
 
 ## Setup
@@ -155,6 +155,49 @@ outside its training domain.
   a user requests them.
 - **Calibrate for a specific rare-earth target.** Here the recommended path is
   the tool's own calibration with 5–20 of the user's reference calculations.
+
+## 5. Paths 2 and 3: what is checked so far
+
+These paths have no accuracy benchmark yet, so this section lists what has
+been checked instead.
+
+**Path 3 (plan reference calculations): safeguards checked by automated tests.**
+The tests in [`test_fidelity_campaign.py`](tests/test_fidelity_campaign.py) and
+[`test_fidelity_prediction.py`](tests/test_fidelity_prediction.py) run on
+synthetic structures and confirm that the tool:
+- plans for **one lanthanide at a time**, and refuses a target that contains two;
+- calibrates only on **5–20 reviewed pairs from at least 5 independent
+  structure groups** computed with the same methods, geometry and electronic state;
+- predicts other structures **only inside the calibrated range and the same
+  electronic state**, and lists the rest with the reason.
+
+**Path 3: a check against experiment before calibrating.** Each plan for a
+lanthanide target includes the published band gap of that lanthanide's oxide
+(Ln₂O₃). This tells the user how far HSE06 with explicit 4f electrons is from
+experiment for that element. For the two lanthanides closest to this work:
+
+| Oxide | Measured gap (eV) | HSE06, 4f in valence (eV) | HSE06 − measured (eV) |
+|---|---|---|---|
+| Yb₂O₃ | 4.9–5.05 | 3.24 | −1.73 |
+| Eu₂O₃ | 4.4 | 2.5 | −1.90 |
+
+*Source: Gillen, Clark & Robertson, Phys. Rev. B 87, 125116 (2013), Table 2.*
+
+HSE06 places empty 4f states inside the gap for these elements. A calibration
+to HSE06 would reproduce that error, so the user should confirm the
+high-fidelity method suits the target before running the plan.
+
+**Path 2 (search literature): not benchmarked.** The search runs through the
+Edison Scientific literature service and needs an Edison API key. No search
+results are recorded for this page. Its tests in
+[`test_fidelity_chat_tools.py`](tests/test_fidelity_chat_tools.py) check only
+the rules around the search: results are never marked usable for training, the
+answer is capped at 900 words, a repeated query is served from the session
+cache, and a missing key gives a clear error.
+
+**Known gap.** If the target is itself a QMOF structure, the reference planner
+can currently pick that same structure as a calibration slot. Until this is
+fixed, remove that slot from the plan by hand.
 
 ## Overall limitations
 
