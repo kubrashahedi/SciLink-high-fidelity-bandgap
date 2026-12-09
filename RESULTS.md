@@ -7,6 +7,21 @@ SciLink team ([original repository](https://github.com/ziatdinovmax/SciLink)). E
 The figures are drawn by [`figures/make_figures.py`](figures/make_figures.py),
 which reads those files and refits nothing.
 
+## Three ways to get a high-fidelity estimate
+
+The High-Fidelity Prediction tab offers three evidence paths. The user picks
+one, and nothing runs until they ask.
+
+| | Evidence path | What it does | Used when |
+|---|---|---|---|
+| **1** | **Public paired data** | Learns the PBE → HSE06 correction from 10,810 paired MOFs in QMOF and predicts the target's HSE06 gap with a 90% error bar, or refuses. If the MOF is already in QMOF, it returns the stored value. | The target is a MOF on QMOF's computational protocol. |
+| **2** | **Search literature** | Finds up to four comparable published studies and lists their values with method and source. Every record stays unapproved until the user checks it, and literature text is never used for training. | Published values exist, but public paired data does not cover the target. |
+| **3** | **Plan reference calculations** | Plans 5–20 reference calculations for the user to run (it never launches them). It then calibrates on the user's results and predicts other structures within the calibrated range, refusing if the calibration doesn't beat a simple baseline. | The target is outside the public data, e.g. a rare-earth MOF at a different level of theory. |
+
+**Every result on this page tests path 1.** Paths 2 and 3 are covered by
+automated tests but have no benchmark numbers yet. Section 4 shows where path 1
+reaches its limit and path 3 takes over.
+
 ## Setup
 
 **Data.** The QMOF database (Rosen et al., *Matter* 2021; *npj Comput. Mater.*
